@@ -1,0 +1,41 @@
+@import '@fontsource/poppins/300.css';
+@import '@fontsource/poppins/400.css';
+@import '@fontsource/poppins/500.css';
+@import '@fontsource/poppins/600.css';
+@import '@fontsource/poppins/700.css';
+@import '@fontsource/poppins/800.css';
+@import '@fontsource/noto-sans-devanagari/400.css';
+@import '@fontsource/noto-sans-devanagari/600.css';
+@import '@fontsource/noto-sans-devanagari/700.css';
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+html { scroll-behavior: smooth; }
+body { @apply bg-ink-950 text-slate-100 font-sans antialiased; }
+::selection { background: rgba(63, 211, 196, 0.35); }
+
+.glass { @apply bg-white/[0.04] border border-white/10 backdrop-blur-xl; }
+.grad-text { @apply bg-gradient-to-r from-teal-300 via-teal-400 to-sun-400 bg-clip-text text-transparent; }
+.btn-primary {
+  @apply inline-flex items-center gap-2 rounded-full bg-gradient-to-r from-teal-400 to-teal-600 px-7 py-3.5
+  font-semibold text-ink-950 shadow-glow transition hover:scale-[1.03] active:scale-95;
+}
+.btn-ghost {
+  @apply inline-flex items-center gap-2 rounded-full border border-white/15 px-6 py-3 font-medium
+  text-slate-200 transition hover:bg-white/5;
+}
+.section-tag { @apply inline-block rounded-full border border-teal-400/30 bg-teal-400/10 px-4 py-1 text-xs font-semibold uppercase tracking-[0.2em] text-teal-300; }
+
+.bg-grid {
+  background-image: linear-gradient(rgba(255,255,255,0.035) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255,255,255,0.035) 1px, transparent 1px);
+  background-size: 48px 48px;
+}
+
+/* Night mode for the app (hospital at night) */
+.night { filter: brightness(0.75) sepia(0.25); }
+
+@keyframes alarmflash { 0%,100% { background-color: #7f1d1d } 50% { background-color: #dc2626 } }
+.alarm-flash { animation: alarmflash 0.8s infinite; }

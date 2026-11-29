@@ -1,0 +1,10 @@
+{
+  "name": "Netra Vaani",
+  "short_name": "Netra Vaani",
+  "description": "Eye-blink communication system in Hindi",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#050b18",
+  "theme_color": "#050b18",
+  "icons": [{ "src": "/favicon.svg", "sizes": "any", "type": "image/svg+xml" }]
+}
