@@ -1,7 +1,7 @@
 // ✏️ Yahan apni details bharo — intro aur footer mein yahi dikhega
 export const PRESENTER = {
   name: 'Pihu Kushwaha',
-  school: 'Kendriya Vidyalaya', // e.g. 'PM SHRI Kendriya Vidyalaya No. 1, Bhopal'
+  school: 'PM Shri Kendriya Vidyalaya Shahdol', // e.g. 'PM SHRI Kendriya Vidyalaya No. 1, Bhopal'
   event: 'Vidyarthi Vigyan Manthan',
 }
 

@@ -1,6 +1,5 @@
 import { useEffect, useState } from 'react'
 import { motion } from 'framer-motion'
-import PatientScene from '../illustrations/PatientScene.jsx'
 import EyeDiagram from '../illustrations/EyeDiagram.jsx'
 import Eye from './Eye.jsx'
 import { PRESENTER } from '../config.js'
@@ -96,13 +95,23 @@ function Hero({ onStart }) {
       <motion.div className="relative" initial={{ opacity: 0, scale: 0.92 }} animate={{ opacity: 1, scale: 1 }} transition={{ delay: 0.4, duration: 0.9 }}>
         <div className="absolute -inset-6 rounded-[3rem] bg-gradient-to-br from-teal-400/20 to-sun-400/10 blur-2xl" />
         <motion.div animate={{ y: [0, -10, 0] }} transition={{ duration: 6, repeat: Infinity, ease: 'easeInOut' }}>
-          <PatientScene mode="solution" className="relative w-full drop-shadow-2xl" />
+          <SceneImage src="/images/patient-solution.png" alt="Patient Netra Vaani se paani maangta hai" badge="✓ Netra Vaani ke saath" good />
         </motion.div>
       </motion.div>
     </section>
   )
 }
 
+function SceneImage({ src, alt, badge, good = false }) {
+  return (
+    <div className="group relative overflow-hidden rounded-[2rem] shadow-2xl ring-1 ring-white/10">
+      <img src={src} alt={alt} loading="lazy" className="w-full transition duration-700 group-hover:scale-[1.03]" />
+      <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-ink-950/50 via-transparent to-transparent" />
+      <span className={`absolute bottom-4 left-4 rounded-full px-4 py-1.5 text-sm font-semibold backdrop-blur ${
+        good ? 'bg-teal-400/90 text-ink-950' : 'bg-red-500/85 text-white'}`}>{badge}</span>
+    </div>
+  )
+}
 function Problem() {
   const cards = [
     ['🗣️', 'Bol nahi sakte', 'Stroke, ALS ya lakwe ke baad awaaz chali jaati hai.'],
@@ -112,7 +121,7 @@ function Problem() {
   return (
     <section id="problem" className="relative mx-auto max-w-7xl px-6 py-24">
       <div className="grid items-center gap-14 lg:grid-cols-2">
-        <Reveal><PatientScene mode="problem" className="w-full drop-shadow-2xl" /></Reveal>
+        <Reveal><SceneImage src="/images/patient-problem.png" alt="Maa samajh nahi paati ki patient ko kya chahiye" badge="✕ Bina Netra Vaani" /></Reveal>
         <div>
           <Reveal><span className="section-tag">Samasya</span></Reveal>
           <Reveal delay={0.1}><h2 className="mt-5 text-4xl font-bold leading-tight md:text-[2.7rem]">Dimaag sab samajhta hai,<br /><span className="grad-text">par shabd bahar nahi aate</span></h2></Reveal>
